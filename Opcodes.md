@@ -82,7 +82,7 @@ ECHO $0
 ```
 registers [0] as 2, outputs `2`, multiplies by 2 and outputs `4`.
 ***
-### 1.3.4. DIV `<addr> <value>`
+### DIV `<addr> <value>`
 Divides an address's value by the value parameter passed. Youhssembly does not support floats, and therefore takes the floor of the division. The code
 ```ysm
 REG 0 2
