@@ -99,6 +99,7 @@ Ends a loop on address `<addr>`.
 ### WHILE `<addr> <cond> <value>`
 > [!NOTE]
 > If the iterated address is not registered to 1, the loop is value-indexed, so a loop for value `9` on a register with a value of 0 runs 10 times.
+
 Executes a while loop under a given condition. Conditions are as follows:
 * EQL: `$<addr> == <value>`
 * NEQL: `$<addr> != <value>`
