@@ -98,7 +98,7 @@ Ends a loop on address `<addr>`.
 ***
 ### WHILE `<addr> <cond> <value>`
 > [!NOTE]
-> If the iterated address is not registered to 1, the loop is value-indexed, so a loop for value `9` on a register with a value of 0 runs 10 times.
+> A while loop iterates the amount of times given as the value for any register with the value 0. For example, `WHILE 1 NEQL 10` for [1] = 0 runs 10 times, but 9 times for [1] = 1.
 
 Executes a while loop under a given condition. Conditions are as follows:
 * EQL: `$<addr> == <value>`
@@ -107,7 +107,7 @@ Executes a while loop under a given condition. Conditions are as follows:
 Since `WHILE` loops run forever until the goal is met, NEQL and EQL can be used to simulate `<=`, `<`, `>` and `>=` operations. The code
 ```ysm
 REG 1 0
-WHILE 1 NEQL 9
+WHILE 1 NEQL 10
 ADD 0 1
 ECHO $0
 ADD 1 1
