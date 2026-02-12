@@ -34,6 +34,20 @@ STA 0
 ```
 registers [1] as 1, stores [1]'s value in the accumulator and stores that value in [0].
 ***
+### READ `<addr>`
+Reads an inputted value that satisfies `0 <= <value> <= int_limit`. The code
+```ysm
+ECHO Please input a password:
+READ 0
+WHILE 0 NEQL 1234
+ECHO Incorrect password, try again.
+READ 0
+WHILEND 0
+ECHO -------------------------
+ECHO Log in successful!
+ECHO -------------------------
+```
+is a rudimentary system that takes the user's input as a password. If it is 1234, the user is let in. Otherwise, the user is not and is prompted to input again.
 ## Print opcodes
 Two opcodes are reserved for outputting value into the console. These instructions print values on a new line. A list of them and their uses follows below.
 ### CHR `<addr>`
@@ -42,7 +56,7 @@ Says an address's value as an ASCII character. The code
 REG 0 65
 CHR 0
 ```
-registers [0] as 65 and prints out ASCII character 65 (A).
+registers [0] as 65 and prints out ASCII character 65 (A) in a new line.
 ***
 ### ECHO `<keywords>`
 `ECHO` is a unique function in the sense that it is the only function to take limitless parameters. It prints out a string of inputted keywords into the console, and is very useful for separating values when debugging. Starting a parameter with `$<addr>` prints out that address's value. The code
@@ -91,6 +105,18 @@ DIV 0 3
 ECHO $0
 ```
 registers [0] as 2, outputs `2`, divides by 3 and outputs `0`, as the floor of 2/3 is 0.
+***
+### EXP `<addr> <value>`
+Works as repeated multiplication. The code
+```ysm
+READ 0
+WHILE 1 NEQL 10
+ECHO $0
+EXP 0 $0
+ADD 1 1
+WHILEND 1
+```
+scales extremely fast, such so that a 2 loop grows out of scale at magnitude 5 (2 ** 65536).
 ## Loop opcodes
 Two opcodes handle conditional looping. They follow below.
 ### WHILEND `<addr>`
