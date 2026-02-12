@@ -1,7 +1,7 @@
 # Intro
 Youhssembly is a programming language designed for, well, nothing. It utilizes assembly-like syntax to register instructions to a given memory array (in this case, memory is simulated by using lists). You can modify the size of your memory by editing the amount of bytes in the code. By default, the code comes with the following configuration:
 ```python
-tape = [0] * 1024
+mem_tape = [0] * 4096
 alloc = [0]
 
 # ...
