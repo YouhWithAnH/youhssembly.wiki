@@ -49,15 +49,7 @@ ECHO -------------------------
 ```
 is a rudimentary system that takes the user's input as a password. If it is 1234, the user is let in. Otherwise, the user is not and is prompted to input again.
 ## Print opcodes
-Two opcodes are reserved for outputting value into the console. These instructions print values on a new line. A list of them and their uses follows below.
-### CHR `<addr>`
-Says an address's value as an ASCII character. The code
-```ysm
-REG 0 65
-CHR 0
-```
-registers [0] as 65 and prints out ASCII character 65 (A) in a new line.
-***
+Certain opcodes are reserved for outputting value into the console. These instructions print values on a new line. A list of them and their uses follows below.
 ### ECHO `<keywords>`
 `ECHO` is a unique function in the sense that it is the only function to take limitless parameters. It prints out a string of inputted keywords into the console, and is very useful for separating values when debugging. Starting a parameter with `$<addr>` prints out that address's value. The code
 ```ysm
@@ -105,20 +97,8 @@ DIV 0 3
 ECHO $0
 ```
 registers [0] as 2, outputs `2`, divides by 3 and outputs `0`, as the floor of 2/3 is 0.
-***
-### EXP `<addr> <value>`
-Works as repeated multiplication. The code
-```ysm
-READ 0
-WHILE 1 NEQL 10
-ECHO $0
-EXP 0 $0
-ADD 1 1
-WHILEND 1
-```
-scales extremely fast, such so that a 2 loop grows out of scale at magnitude 5 (2 ** 65536).
-## Loop opcodes
-Two opcodes handle conditional looping. They follow below.
+## Conditional opcodes
+Certain opcodes handle conditionals, such as if statements and while loops. They follow below.
 ### WHILEND `<addr>`
 Ends a loop on address `<addr>`.
 ***
@@ -132,14 +112,13 @@ Executes a while loop under a given condition. Conditions are as follows:
 
 Since `WHILE` loops run forever until the goal is met, NEQL and EQL can be used to simulate `<=`, `<`, `>` and `>=` operations. The code
 ```ysm
-REG 1 0
 WHILE 1 NEQL 10
 ADD 0 1
 ECHO $0
 ADD 1 1
 WHILEND 1
 ```
-registers [1] as 1, initiates a loop, adds 1 to [0], outputs [0] adds 1 to [1] so that the loop iterates 10 times and closes the loop on address [1]. The output of the function should be
+initiates a loop on address [1], adds 1 to [0], outputs [0] adds 1 to [1] so that the loop iterates 10 times and closes the loop on address [1]. The output of the function should be
 ```
 1
 2
